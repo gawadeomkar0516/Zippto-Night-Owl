@@ -27,7 +27,7 @@ def load_tables():
 
     refunds = pd.read_csv(CLEAN / "refunds_clean.csv",
                           parse_dates=["refund_created_ist", "order_created_ist"])
-
+    orders_raw = pd.read_csv(RAW / "orders.csv")                      # untouched, for Q10 and Q11
     stores = pd.read_csv(RAW / "stores.csv")
     stores["night_enabled"] = stores.night_enabled.astype(int)
 
@@ -49,7 +49,7 @@ def load_tables():
     store_nights = night_stores.merge(nights, how="cross")
     store_nights["night_cost"] = cs["night_store_cost_per_store_per_night_inr"]
 
-    return {"orders": orders, "refunds": refunds, "stores": stores, "customers": customers,
+    return {"orders": orders,"orders_raw": orders_raw, "refunds": refunds, "stores": stores, "customers": customers,
             "experiment": experiment, "rider_cost": rider_cost, "params": params,
             "store_nights": store_nights}
 

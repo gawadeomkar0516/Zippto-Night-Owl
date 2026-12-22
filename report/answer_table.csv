@@ -1,0 +1,13 @@
+question_no,question,answer,query_file,cross_check
+1,Delivered orders after cleaning,"316,981",q01_delivered_orders.sql,MATCH
+2,"Net GMV by city since launch, ranked","Bengaluru 32,123,771.74; Mumbai 29,164,027.49; Gurugram 17,017,372.66; Hyderabad 16,815,852.52",q02_net_gmv_by_city.sql,MATCH
+3,Night share of orders since launch,16.89%,q03_night_share.sql,MATCH
+4,AOV night vs day since launch,night 475.08; day 575.30,q04_aov_night_vs_day.sql,MATCH
+5,On-time % night vs day since launch,night 80.31%; day 66.58%,q05_on_time_pct.sql,MATCH
+6,Contribution margin per order since launch,night -21.52; day 97.17 (INR),q06_margin_per_order.sql,MATCH
+7,City with most negative margin per night order,Hyderabad (-52.14 INR),q07_worst_city_night_margin.sql,MATCH
+8,Night repeat rate,"85.72% (7,687 of 8,968)",q08_night_repeat_rate.sql,MATCH
+9,Refund rate night vs day since launch,night 2.72%; day 1.81%,q09_refund_rate.sql,MATCH
+10,Duplicate order rows removed,"3,702 (an exact-row check finds only 1,133)",q10_duplicate_rows.sql,MATCH
+11,Raw rows with UTC timestamps,"102,224",q11_utc_rows.sql,MATCH
+12,"Night orders per assigned user, free delivery vs control",free 0.7467; control 0.6501; lift +14.85%,q12_experiment_night_orders_per_user.sql,MATCH
