@@ -25,7 +25,6 @@ def run(path):
 
 
 if __name__ == "__main__":
-    files = sys.argv[1:] or sorted(str(p) for p in Path("sql").glob("q*.sql"))
+    files = sys.argv[1:] or sorted(str(p) for pat in ("q*.sql", "m*.sql") for p in Path("sql").glob(pat))
     for f in files:
         run(f)
-        

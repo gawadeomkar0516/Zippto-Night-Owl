@@ -64,6 +64,8 @@ def main():
         con.execute(f"CREATE TABLE {name} AS SELECT * FROM tmp_df")
         con.unregister("tmp_df")
         print(f"{name:13} {len(df):>8,} rows")
+    con.execute(Path("sql/00_views.sql").read_text())
+    print("view order_economics created")
     con.close()
     print(f"\nDatabase written to {DB_PATH}")
 
