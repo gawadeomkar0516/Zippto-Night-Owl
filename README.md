@@ -26,6 +26,6 @@ python src/checks.py          # verify the cleaned data
 ## Progress
 - [x] Day 1: setup, profiling, cleaning, checks (M1)
 - [x] Day 2: the 12 questions and unit economics (M3, M2)
-- [ ] Day 3: experiment readout (M4)
+- [x] Day 3: experiment readout (M4)
 - [ ] Day 4: dashboard (M5)
 - [ ] Day 5: report, CFO memo, AI judgment (M6, M7)
