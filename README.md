@@ -28,4 +28,5 @@ python src/checks.py          # verify the cleaned data
 - [x] Day 2: the 12 questions and unit economics (M3, M2)
 - [x] Day 3: experiment readout (M4)
 - [X] Day 4: dashboard (M5)
-- [ ] Day 5: report, CFO memo, AI judgment (M6, M7)
+- [X] Day 5: report, CFO memo, AI judgment (M6, M7)
+- [X] Day 6: submit
