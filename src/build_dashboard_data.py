@@ -71,7 +71,7 @@ def main():
     for c in ["gmv", "net_rev", "rider", "pack", "store", "refund"]:
         out[c] = out[c].round(2)
     out.to_csv(OUT / "orders_dash.csv.gz", index=False)
-    for f in ["experiment_summary.csv", "experiment_weekly.csv"]:
+    for f in ["experiment_summary.csv", "experiment_weekly.csv", "forecast_night_orders.csv"]:
         shutil.copy(REPORT / f, OUT / f)
     size_mb = (OUT / "orders_dash.csv.gz").stat().st_size / 1e6
     print(f"orders_dash.csv.gz: {len(out):,} rows, {size_mb:.1f} MB")

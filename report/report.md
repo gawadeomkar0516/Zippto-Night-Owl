@@ -12,7 +12,7 @@
 
 **Evidence**
 
-1. **Nights lose money today.** Night orders earn **−₹21.52 each** after all costs (−₹6.3 lakh in total); day orders earn **+₹97.17** (+₹1.40 crore). A night order earns +₹48.71 before the fixed ₹2,300 store cost, but a store needs about 47 night orders to cover it and averages 33. Gurugram and Hyderabad get 23 per store-night, lose ₹50–52 per order and account for 84% of the night loss. Bengaluru gets 45 and is almost break-even (−₹1.77).
+1. **Nights lose money today.** Night orders earn **−₹21.52 each** after all costs (−₹6.3 lakh in total); day orders earn **+₹97.17** (+₹1.40 crore). A night order earns +₹48.71 before the fixed ₹2,300 store cost, but a store needs about 47 night orders to cover it and averages 33. Gurugram and Hyderabad get 23 per store-night, lose ₹50–52 per order and account for 84% of the night loss. Bengaluru gets 45 and is almost break-even (−₹1.77).If nothing changes, the next four weeks forecast about 14,200 night orders (range 13,800–14,600) and a further loss of about ₹3.3 lakh.
 2. **Free delivery makes it worse, and its lift fades.** It raised night orders per user by 14.9% (0.747 vs 0.650), but it brought no new night customers (conversion +0.35 points, p = 0.38). The lift fell from +37% in week 9 to 0% in week 16. Giving up the ₹25 fee cut margin per night order from ₹61.99 to ₹37.26, and margin per user fell 31% (−₹12.48, about ₹5.2 lakh across 42,000 users). It would have needed 66% more orders to break even.
 3. **The habit does not carry into the day.** Night customers are loyal (85.7% place a second night order), but their daytime ordering did not rise relative to other customers (−0.007 orders a week, 95% CI −0.014 to +0.001). Night volume per store is also not growing: 35 orders per store-night in week 9, 32 in week 16.
 
@@ -126,7 +126,7 @@ It shows orders, GMV, AOV, margin per order, repeat rate and on-time %, filtered
 
 ## 7. Bonus: do night users order more during the day?
 
-No. Comparing how much daytime ordering changed from before to after launch for night users (8,968) against all other customers (33,032), the difference is −0.0066 day orders per user per week (95% CI −0.0143 to +0.0010, p = 0.089). Code: `src/bonus_halo.py`. This is observational (night buyers chose to order at night), so it is evidence of no visible spillover, not proof of no effect.
+No. Comparing how much daytime ordering changed from before to after launch for night users (8,968) against all other customers (33,032), the difference is −0.0066 day orders per user per week (95% CI −0.0143 to +0.0010, p = 0.089). Code: `src/bonus_halo.py`. This is observational (night buyers chose to order at night), so it is evidence of no visible spillover, not proof of no effect.**4-week night demand forecast (weeks 17–20, 23 Nov – 20 Dec).** Night orders fell from 3,946 in week 9 to about 3,550 and then flattened, with no usable day-of-week pattern. A straight-line trend keeps falling forever and was the worst model in a rolling backtest (4.4% error on weekly totals against 1.6% for a flat recent level), so I give two scenarios. **Base:** volume holds at the last 14 days, 3,552 orders a week (95% range 3,410–3,695), 14,210 over four weeks (13,808–14,612). **Downside:** the decline continues, 13,450 over four weeks. By city (base): Bengaluru 4,794, Mumbai 4,438, Gurugram 2,562, Hyderabad 2,416. If nothing changes, night contribution over the period is about −₹3.3 lakh (base) to −₹3.7 lakh (downside). Limits: only eight weeks of history, so the range reflects noise and level uncertainty but not a change in policy; the dataset ends on 22 Nov, so the forecast period has no actuals here. Code: `src/forecast.py`.
 
 ## 8. AI judgment (M7)
 
@@ -143,4 +143,4 @@ No. Comparing how much daytime ordering changed from before to after launch for 
 - The night store cost is treated as fixed per store-night. Whether it could be reduced (hours, staffing) is a business question the data cannot answer.
 - The spillover result is observational.
 
-**Reproduce:** `python src/clean.py`, then `python src/checks.py`, `python src/build_db.py`, `python src/run_sql.py`, `python src/crosscheck.py`, `python src/experiment.py`, `python src/bonus_halo.py`, `python src/build_dashboard_data.py`, then `streamlit run dashboard/app.py`.
+**Reproduce:** python src/run_all.py (then streamlit run dashboard/app.py).

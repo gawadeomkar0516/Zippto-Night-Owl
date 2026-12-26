@@ -20,10 +20,11 @@ def load():
     orders = pd.read_csv(DATA / "orders_dash.csv.gz")
     summary = pd.read_csv(DATA / "experiment_summary.csv")
     weekly = pd.read_csv(DATA / "experiment_weekly.csv")
-    return orders, summary, weekly
+    forecast = pd.read_csv(DATA / "forecast_night_orders.csv")
+    return orders, summary, weekly, forecast
 
 
-orders, exp_summary, exp_weekly = load()
+orders, exp_summary, exp_weekly, forecast = load()
 
 # ---------------------------------------------------------------------------------------- filters
 st.sidebar.header("Filters")
@@ -59,7 +60,24 @@ c5.metric("Repeat rate", f"{k['repeat_rate']:.1f}%",
 c6.metric("On-time", f"{k['on_time']:.1f}%",
           help="Delivered within the order's own promised minutes (night promises 15, day promises 10).")
 
-tab_over, tab_drill, tab_exp, tab_notes = st.tabs(["Overview", "Drill-down", "Experiment", "Notes"])
+tab_over, tab_drill, tab_exp, tab_fc, tab_notes = st.tabs(["Overview", "Drill-down", "Experiment", "Forecast", "Notes"])
+
+# ---------------------------------------------------------------------------------------- forecast
+with tab_fc:
+    st.subheader("Night orders: 4-week forecast (weeks 17-20)")
+    st.caption("From src/forecast.py. Base = volume holds at the last 14 days; downside = the 8-week decline continues. "
+               "Independent of the sidebar filters, except for the city choice below.")
+    fc_city = st.selectbox("City", ["All cities"] + sorted(orders.city.unique()), key="fc_city")
+    f = forecast[forecast.city == fc_city]
+    actual = f[f.period == "actual"][["week", "orders"]].assign(series="actual")
+    base = f[f.period == "forecast"][["week", "orders"]].assign(series="forecast (base)")
+    down = f[f.period == "forecast"][["week", "downside"]].rename(columns={"downside": "orders"}).assign(series="forecast (downside)")
+    fig = px.line(pd.concat([actual, base, down]), x="week", y="orders", color="series", markers=True,
+                  title=f"{fc_city}: night orders per week")
+    st.plotly_chart(fig)
+    shown = f[f.period == "forecast"][["week", "orders", "low", "high", "downside"]].rename(
+        columns={"orders": "base", "low": "base_low_95", "high": "base_high_95"})
+    st.dataframe(shown.round(0), hide_index=True)
 
 # ---------------------------------------------------------------------------------------- overview
 with tab_over:
